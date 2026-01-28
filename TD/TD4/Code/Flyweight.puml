@@ -1,0 +1,23 @@
+@startuml
+class EtatPartage {
+  String texture
+  String modele3D
+  String type
+}
+
+class ObjetGraphique {
+  int posX
+  int posY
+  int usure
+  int rotation
+  dessiner()
+}
+
+class FlyweightFactory {
+  - flyweights
+  getFlyweight(String cle): ObjetGraphique
+}
+
+ObjetGraphique o-- EtatPartage
+FlyweightFactory --> EtatPartage
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+
+note "TD5 exercice Bibliotheque" as Note
+
+class Bibliotheque
+
+interface Empruntable {
+ + void emprunte(Client, Date)
+ +boolean estEmpruntable()
+}
+
+class Client {
+  - String nom
+ - int amende
+ + void setNom(String nom)
+}
+
+interface Consultable {
+ + void consulte(Client, Date)
+ + boolean estConsultable()
+}
+abstract Item implements Empruntable {
+ # enum etat
+}
+class CD extends Item implements Consultable 
+class Roman extends Item implements Consultable 
+class BD extends Item implements Consultable 
+class Blu-Ray extends Item
+
+class Date
+
+Bibliotheque "1" *-- "*" Client : inscrit
+Bibliotheque "1" *-- "*" Item : possede
+Client "1" *-- "*" Item : emprunte
+Item *--  Date : date_emprunt
+
+@enduml
+

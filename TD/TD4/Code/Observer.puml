@@ -1,0 +1,28 @@
+@startuml
+interface Observable {
+  ajouterObservateur(Observateur obs)
+  void supprimerObservateur(Observateur obs)
+  void notifierObservateurs()
+}
+
+interface Observateur {
+    void mettreAJour(String message);
+}
+
+class Artiste {
+  String dernierAlbum
+  publierAlbum(String nomAlbum)
+  ajouterObservateur(Observateur o)
+  supprimerObservateur(Observateur o)
+  notifierObservateurs()
+}
+
+class Fan {
+  String nom
+  mettreAJour(String message)
+}
+
+Observateur <|.. Fan
+Observable <|.. Artiste
+Artiste o-- Fan
+@enduml
